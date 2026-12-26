@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pack left · Across Mountains &amp; Seas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e9;color:#112e35;font:1.05rem/1.52 system-ui,sans-serif}
+main{max-width:42rem;margin:4vh auto;padding:clamp(1.2rem,5vw,3rem)}
+h1{font:normal clamp(2.3rem,6vw,3.5rem)/1.06 Georgia,serif;margin:.65rem 0 1rem}
+small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8e3925}
+.panel{background:#fffefa;border:1px solid #dcdcd3;border-radius:1.1rem;padding:1.4rem;margin-top:1.4rem}
+label{display:block;font-weight:650;margin:0 0 .5rem}
+input,button{border:1px solid #75948d;border-radius:.45rem;background:white;color:#143d3d;padding:.55rem .7rem;font:inherit;min-height:44px}
+button{cursor:pointer;font-size:.96rem}button:hover{background:#e7f1ea}
+input{width:100%} :focus-visible{outline:3px solid #bd432c;outline-offset:3px}
+.row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0 1.4rem}
+h2{font:normal 1.9rem/1.2 Georgia,serif;margin:.45rem 0;overflow-wrap:anywhere}
+#state{border-top:1px solid #d6ded7;padding-top:1.3rem}
+progress{width:100%;height:1.4rem;accent-color:#0b645c}
+#note,#milestone{margin:.2rem 0}footer{font-size:.94rem;color:#405859;margin:1.2rem 0}
+</style>
+<main>
+<small>Across Mountains &amp; Seas · Offline demo</small>
+<h1>Why did the bar get shorter?</h1>
+<p>Try 4,999, then 5,000. The count grows by one pack while the next goal doubles. Then try 99,999 and watch what happens to the label.</p>
+<div class="panel">
+<label for="packs">Fulfilled packs to simulate</label>
+<input id="packs" type="text" inputmode="numeric" value="2056" aria-describedby="hint">
+<div class="row" id="samples" role="group" aria-label="Example counts">
+<button data-n="2056">Record · 2,056</button>
+<button data-n="4999">4,999</button>
+<button data-n="5000">5,000</button>
+<button data-n="99999">99,999</button>
+<button data-n="100001">100,001</button>
+</div>
+<div id="state" aria-live="polite" aria-atomic="true">
+<small id="kind">Example</small>
+<h2 id="total">2,056 packs</h2>
+<p id="milestone"></p>
+<progress max="5000" value="2056" id="meter" aria-labelledby="total" aria-describedby="note"></progress>
+<p id="note">41.12% of 5,000 · 2,944 packs left</p>
+</div>
+</div>
+<noscript>This local demonstration needs JavaScript for interactive examples.</noscript>
+<footer id="hint">Use whole numbers only. No data leaves this page. The only project record shown is 2,056 wish packs fulfilled in prior drives as of December 25, 2026, according to the team. That count has not been independently verified. All other inputs are hypothetical.</footer>
+</main>
+<script src="progress.js"></script>
+<script>
+const el = id => document.getElementById(id)
+const fmt = n => n.toLocaleString("en-US")
+const input = el("packs")
+const meter = el("meter")
+function show() {
+  const raw = input.value.trim()
+  const n = Number(raw)
+  const valid = /^\d+$/.test(raw) && Number.isSafeInteger(n)
+  input.setAttribute("aria-invalid", String(!valid))
+  meter.hidden = !valid
+  el("kind").textContent = n === 2056 && valid ? "Project record · Dec 25, 2026" : "Simulation"
+  el("total").textContent = valid ? fmt(n) + (n === 1 ? " pack" : " packs") : "Enter a whole number"
+  el("note").textContent = ""
+  el("milestone").textContent = ""
+  if (!valid) {
+    el("note").textContent = "Try 4999, with no comma or decimal point."
+    return
+  }
+  const state = progress(n)
+  const last = targets.filter(goal => goal <= n).pop()
+  el("milestone").textContent = last ? fmt(last) + " milestone reached." : "Working toward the first milestone."
+  meter.max = state.next || targets[targets.length - 1]
+  meter.value = Math.min(n, meter.max)
+  if (state.complete) {
+    el("note").textContent = "All four milestones reached. The full count is preserved."
+    meter.setAttribute("aria-valuetext", "All milestones reached")
+    return
+  }
+  const gap = fmt(state.remaining) + (state.remaining === 1 ? " pack left" : " packs left")
+  const text = "Next goal " + fmt(state.next) + " · " + gap
+  el("note").textContent = state.label.endsWith("%") ? text + " · " + state.label : text
+  meter.setAttribute("aria-valuetext", fmt(n) + " of " + fmt(state.next) + ", " + gap)
+}
+input.addEventListener("input", show)
+for (const button of document.querySelectorAll("[data-n]")) {
+  button.addEventListener("click", () => { input.value = button.dataset.n; show() })
+}
+show()
+</script>
+</html>
