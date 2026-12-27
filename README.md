@@ -4,6 +4,12 @@ What should a progress bar do when a payment succeeds? Ours stays still.
 
 This small, dependency-free JavaScript example shows how to present a dated count against four **cumulative** goals. It comes from a question we faced at [Across Mountains & Seas (山海相连)](https://lumenbridge.org/#progress), a volunteer project working with rural mountain schools in China and Southeast Asia.
 
+## For volunteer coordinators
+
+[School gift drive worksheet](school-gift-drive/) · A free, fillable PDF and plain text copy for tracking school receipts, distribution and repeat updates without listing children's names.
+
+[Learn More](https://lumenbridge.org/) · [Watch the 22-second film with English captions](https://www.youtube.com/shorts/_WHxYwH1Rd4)
+
 ## Try it offline
 
 Download the files together and open **index.html** in a browser. Choose a test case or type a whole number of packs. No build step, sign-in, network request or live project update is involved. To run the checks with Node.js, use `node test.cjs`.
