@@ -6,6 +6,23 @@ A teacher confirms that the boxes arrived. Can you update the number of packs th
 
 This one-page worksheet is for volunteers coordinating a school supply or gift drive. It helps you record what you know without asking for children's names. Use a new sheet for each batch. Print it or download it and fill it in locally with a PDF reader. The arithmetic is manual.
 
+## Can the counter move yet?
+
+Imagine a school signs for a box of wish packs. What does the signature alone confirm?
+
+- A. The school received the box.
+- B. Each child received a pack.
+- C. Every item matched a child's wish.
+
+<details>
+<summary>Check your answer</summary>
+
+**A. The school received the box.** If the receipt also gives the number of packs, you can fill in row C. If it only says “one box,” you still need a pack count. Row D needs a separate distribution check.
+
+A volunteer can ask the school for the number of packs handed out and any still waiting, without requesting a list of children's names.
+
+</details>
+
 ## How to use it
 
 1. Choose a random batch code that reveals nothing about the school. Record the date and the reviewer's role.
@@ -44,6 +61,8 @@ If either input is unknown, leave the result blank.
 Keep the completed sheet private. Leave out names, photos, school locations, signatures, tracking codes and links to private records. Combine small batches or wait to publish if someone could identify a child from the details.
 
 If you have only a receipt, a precise update might read “The school has confirmed receipt. We're waiting for confirmation of distribution.” Include a date with any total you publish.
+
+**For template maintainers** · [How to check a blank PDF before sharing it](BLANK-PDF-CHECK.md) includes a short Python test and its limits.
 
 ## Where this came from
 
